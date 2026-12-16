@@ -1,0 +1,37 @@
+{
+  "admin/dashboard": {
+    "title": "Dashboard",
+    "order": 1,
+    "action": {
+      "type": "view",
+      "path": "be550/dashboard"
+    },
+    "depends": {
+      "acl": [
+        "luci-app-vantage"
+      ]
+    }
+  },
+  "admin/status/overview": {
+    "title": "",
+    "firstchild_ineligible": true,
+    "depends": {},
+    "action": {
+      "type": "template",
+      "path": "themes/be550/home_redirect"
+    }
+  },
+  "admin/status/system-details": {
+    "title": "System Details",
+    "order": 1,
+    "action": {
+      "type": "template",
+      "path": "admin_status/index"
+    },
+    "depends": {
+      "acl": [
+        "luci-mod-status-index"
+      ]
+    }
+  }
+}

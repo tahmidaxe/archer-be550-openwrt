@@ -1,0 +1,11 @@
+*.bin
+*.ubi
+*.squashfs
+*.apk
+*.gpg
+*.pem
+*.key
+build/
+backups/
+dist/
+__pycache__/

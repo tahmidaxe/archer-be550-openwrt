@@ -1,0 +1,186 @@
+html[data-be550-ui] {
+  --fs-micro: .75rem;
+  --fs-sm: .8375rem;
+  --fs-base: .9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
+  --content-max: 86rem;
+  --main-max: min(100%, clamp(86rem, 90vw, 112rem));
+  --be550-photo-background: #ebf1ef;
+}
+
+@media (min-width: 100rem) {
+  html[data-be550-ui] {
+    --fs-micro: .8rem;
+    --fs-sm: .875rem;
+    --fs-base: 1rem;
+    --fs-md: 1.0625rem;
+  }
+}
+
+html[data-be550-ui] .vt-topbar {
+  gap: clamp(.5rem, 1.2vw, 1rem);
+}
+
+html[data-be550-ui] .vt-host {
+  max-inline-size: 14rem;
+}
+
+html[data-be550-ui] .vt-app:has(.vt-health) .vt-head {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(.65rem, 1vw, 1.125rem);
+  padding: clamp(.75rem, 1.2vw, 1.25rem);
+  border: 1px solid var(--vt-line);
+  border-radius: .875rem;
+  background: linear-gradient(110deg, color-mix(in oklab, #3fb5b0 9%, var(--vt-surface)) 0%, var(--vt-surface) 72%);
+}
+
+html[data-be550-ui] .vt-app:has(.vt-health) .vt-head::before {
+  content: '';
+  flex: 0 0 clamp(3.5rem, 5vw, 5.5rem);
+  inline-size: clamp(3.5rem, 5vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: .7rem;
+  background: var(--be550-photo-background) url('./router-badge.svg') center / 94% auto no-repeat;
+  background-blend-mode: multiply;
+}
+
+html[data-be550-ui] .vt-app .vt-head-text {
+  flex: 1 1 13rem;
+  overflow-wrap: anywhere;
+}
+
+html[data-be550-ui] .vt-app .vt-headline {
+  font-size: clamp(var(--vt-fs-lg), 1rem + .55vw, var(--vt-fs-2xl));
+  font-weight: 700;
+}
+
+html[data-be550-ui] .vt-app .vt-subline {
+  margin-block-start: .25rem;
+  line-height: 1.4;
+}
+
+html[data-be550-ui] .vt-app .vt-health {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  gap: clamp(.625rem, 1vw, 1rem);
+}
+
+html[data-be550-ui] .vt-app .vt-health .vt-chip {
+  min-block-size: 8.25rem;
+  padding-inline: .875rem;
+  border-radius: .7rem;
+}
+
+html[data-be550-ui] .vt-app .vt-health .vt-chip-title {
+  letter-spacing: .055em;
+}
+
+html[data-be550-ui] .vt-app .vt-grid > .vt-cell {
+  min-inline-size: 0;
+}
+
+html[data-be550-ui] .vt-app .vt-node-title {
+  min-inline-size: 0;
+}
+
+html[data-be550-ui] .vt-clients .vt-tile-extra {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+}
+
+html[data-be550-ui] .vt-clients .vt-kinds {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .25rem;
+}
+
+html[data-be550-ui] .vt-clients .vt-kinds .vt-kind {
+  max-inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding-inline: .5rem;
+  text-align: start;
+}
+
+html[data-be550-ui] .vt-clients .vt-kind > :first-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+html[data-be550-ui] .vt-clients .vt-kind-n {
+  flex-shrink: 0;
+}
+
+html[data-be550-ui] .vt-login .vt-login-head {
+  gap: .625rem;
+}
+
+html[data-be550-ui] .be550-login-photo {
+  display: grid;
+  place-items: center;
+  inline-size: 6.25rem;
+  block-size: 6.25rem;
+  overflow: hidden;
+  border-radius: .875rem;
+  background: var(--be550-photo-background);
+}
+
+html[data-be550-ui] .be550-login-photo img {
+  display: block;
+  inline-size: 95%;
+  block-size: 95%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+html[data-be550-ui] .vt-login .be550-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  align-self: flex-start;
+  min-block-size: 2.75rem;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+html[data-be550-ui] .vt-login .be550-remember input {
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+html[data-be550-ui] .vt-login .be550-remember input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 45rem) {
+  html[data-be550-ui] .vt-app:has(.vt-health) .vt-head {
+    column-gap: .625rem;
+  }
+
+  html[data-be550-ui] .vt-app .vt-head-text {
+    flex-basis: min(7.5rem, 100%);
+  }
+
+  html[data-be550-ui] .vt-app .vt-head .vt-layout-btn {
+    margin-inline-start: auto;
+  }
+
+  html[data-be550-ui] .vt-clients .vt-tile-extra {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  html[data-be550-ui] .vt-clients .vt-kinds .vt-kind {
+    min-block-size: 2.75rem;
+    padding-inline: .625rem;
+  }
+}

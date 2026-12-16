@@ -1,0 +1,30 @@
+name: Hardware test report
+description: Share a successful or failed BE550 test
+body:
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware label and region
+      placeholder: Archer BE550 v1.0, US
+    validations:
+      required: true
+  - type: input
+    id: starting
+    attributes:
+      label: Starting firmware version
+    validations:
+      required: true
+  - type: input
+    id: image
+    attributes:
+      label: Image, version and SHA-256
+      placeholder: web-ui-factory.bin, v0.1.0, SHA-256
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Upgrade, boot and network results
+      description: State the tested interfaces and bands, any recovery attempted, and whether you used the public or owner radio build.
+    validations:
+      required: true

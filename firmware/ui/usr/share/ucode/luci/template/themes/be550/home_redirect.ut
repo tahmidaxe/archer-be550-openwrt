@@ -1,0 +1,4 @@
+{%
+    http.header('Cache-Control', 'no-store');
+    http.redirect(dispatcher.build_url('admin/dashboard'));
+%}

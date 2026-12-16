@@ -1,0 +1,22 @@
+name: Bug report
+description: Report an issue with the firmware or Vantage UI
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Hardware revision and firmware version
+      placeholder: Archer BE550 v1.0, v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected result and actual result
+      description: Include browser and viewport if the issue is in LuCI.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove addresses, client identifiers, device settings and secrets before posting.

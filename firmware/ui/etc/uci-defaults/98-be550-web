@@ -1,0 +1,12 @@
+#!/bin/sh
+uci -q get luci.themes >/dev/null || uci -q set luci.themes=internal || exit 1
+uci -q set luci.themes.BE550='/luci-static/be550' || exit 1
+uci -q set luci.themes.Vantage='/luci-static/vantage' || exit 1
+case "$(uci -q get luci.main.mediaurlbase)" in
+    ''|/luci-static/bootstrap|/luci-static/bootstrap-dark|/luci-static/bootstrap-light|/luci-static/vantage)
+        uci -q set luci.main.mediaurlbase='/luci-static/be550' || exit 1
+        ;;
+esac
+uci commit luci || exit 1
+rm -f /tmp/luci-indexcache /tmp/luci-modulecache/*
+exit 0
